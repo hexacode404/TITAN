@@ -405,10 +405,10 @@ dispatch:
                     if(it==endCur || !pos.legal(*it))continue;
                     int old=it->value;
                     it->value+=bonus;
-                    X8::counter->raised++;
+                    TitanPolicy::counter->raised++;
                     for(auto j=cur;j!=endCur;++j)
                         if(j!=it && *j!=ttMove && j->value>=old && j->value<it->value){
-                            X8::counter->changed++; break;
+                            TitanPolicy::counter->changed++; break;
                         }
                     break;
                 }

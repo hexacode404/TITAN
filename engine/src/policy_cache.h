@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 #include <algorithm>
-namespace X8 {
+namespace TitanPolicy {
 inline std::string root;
 inline void position(const std::string& fen,const std::vector<std::string>& moves){
  root=fen+"|";for(auto& m:moves)root+=m+" ";
@@ -36,7 +36,7 @@ struct Cache {
  int fd=-1;
  clock_t cpu=0;
  void start(bool on){
-  auto s=std::getenv("X8_FD");fd=(s&&on)?std::atoi(s):-1;
+  auto s=std::getenv("TITAN_FD");fd=(s&&on)?std::atoi(s):-1;
   ++generation;
   for(auto& c:stats)c={};
   sent=received=late=dropped=probes=credit=early=backoff=skipped=budget=0;
@@ -49,7 +49,7 @@ struct Cache {
  }
  void finish(int depth,uint64_t nodes){
   if(fd>=0){drain();send(fd,"S",1,MSG_DONTWAIT|MSG_NOSIGNAL);}
-  auto path=std::getenv("X8_STATS");if(!path)return;
+  auto path=std::getenv("TITAN_STATS");if(!path)return;
   auto f=std::fopen(path,"a");if(!f)return;
   Counts c;unsigned helpers=0;
   for(unsigned t=0;t<256;t++){

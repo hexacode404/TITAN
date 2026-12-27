@@ -216,8 +216,8 @@ void Search::Worker::ensure_network_replicated() {
 }
 
 void Search::Worker::start_searching() {
-    X8::counter = threadIdx < 256 && (threadIdx == 0 || threadIdx+1 < threads.size())
-                ? &X8::cache.stats[threadIdx] : nullptr;
+    TitanPolicy::counter = threadIdx < 256 && (threadIdx == 0 || threadIdx+1 < threads.size())
+                ? &TitanPolicy::cache.stats[threadIdx] : nullptr;
 
     accumulatorStack.reset();
 
@@ -228,19 +228,19 @@ void Search::Worker::start_searching() {
         return;
     }
 
-    X8::cache.start(bool(options["TITAN GPU Policy"]) && !rootPos.is_chess960());
+    TitanPolicy::cache.start(bool(options["TITAN GPU Policy"]) && !rootPos.is_chess960());
     main_manager()->tm.init(limits, rootPos.side_to_move(), rootPos.game_ply(), options,
                             main_manager()->originalTimeAdjust);
-    X9::tested=0; X9::extended=0;
+    TitanPlan::tested=0; TitanPlan::extended=0;
     bool resumed=false;
-    if (X9::active && !X8::root.empty() && X8::root==X9::expected && !tbConfig.rootInTB && X9::follow.is_ok()) {
-        auto it=std::find(rootMoves.begin(),rootMoves.end(),X9::follow);
+    if (TitanPlan::active && !TitanPolicy::root.empty() && TitanPolicy::root==TitanPlan::expected && !tbConfig.rootInTB && TitanPlan::follow.is_ok()) {
+        auto it=std::find(rootMoves.begin(),rootMoves.end(),TitanPlan::follow);
         if(it!=rootMoves.end()){
             std::rotate(rootMoves.begin(),it,it+1);
             resumed=true;
         }
     }
-    X9::expected.clear(); X9::follow=Move::none();
+    TitanPlan::expected.clear(); TitanPlan::follow=Move::none();
     tt.new_search();
     main_manager()->updates.onStart();
 
@@ -305,17 +305,17 @@ void Search::Worker::start_searching() {
 
     auto bestmove = UCIEngine::move(bestThread->rootMoves[0].pv[0], rootPos.is_chess960());
     const auto& line=bestThread->rootMoves[0].pv;
-    if(X9::active && !rootPos.is_chess960() && line.size()>=3 && line[0].is_ok() && line[1].is_ok() && line[2].is_ok()){
-        X9::expected=X8::root+bestmove+" "+UCIEngine::move(line[1],false)+" ";
-        X9::follow=line[2];
+    if(TitanPlan::active && !rootPos.is_chess960() && line.size()>=3 && line[0].is_ok() && line[1].is_ok() && line[2].is_ok()){
+        TitanPlan::expected=TitanPolicy::root+bestmove+" "+UCIEngine::move(line[1],false)+" ";
+        TitanPlan::follow=line[2];
     }
-    if(auto path=std::getenv("X9_STATS")) {
+    if(auto path=std::getenv("TITAN_PLAN_STATS")) {
         if(auto f=std::fopen(path,"a")){
-            std::fprintf(f,"%u %u %d\n",X9::tested.load(),X9::extended.load(),int(resumed));
+            std::fprintf(f,"%u %u %d\n",TitanPlan::tested.load(),TitanPlan::extended.load(),int(resumed));
             std::fclose(f);
         }
     }
-    X8::cache.finish(rootDepth,threads.nodes_searched());
+    TitanPolicy::cache.finish(rootDepth,threads.nodes_searched());
     if (limits.x13Id)
         sync_cout << "info string x13 " << limits.x13Id << " accepted "
                   << X13::accepted.load() << " protected " << X13::protectedSearches.load()
@@ -394,7 +394,7 @@ bool Search::Worker::iterative_deepening() {
            && !(limits.depth && mainThread && rootDepth >= limits.depth))
     {
         rootDepth++;
-        if (mainThread) X8::cache.predict(rootMoves);
+        if (mainThread) TitanPolicy::cache.predict(rootMoves);
         x13Move = Move::none();
         x13Spent = false;
         if (limits.x13Id && !sampledX13 && !tbConfig.rootInTB && !rootPos.is_chess960()
@@ -1269,8 +1269,8 @@ moves_loop:  // When in check, search starts here
     MovePicker mp(pos, priority, depth, &mainHistory, &lowPlyHistory, &captureHistory, contHist,
                   &sharedHistory, ss->ply);
     if (ss->ply <= 7 && ss->ply > 0 && depth >= 4 && !ss->inCheck && !excludedMove
-        && (PvNode || ss->ply <= 3) && X8::counter && X8::cache.fd>=0)
-        mp.policy=X8::cache.lookup(ss,is_mainthread());
+        && (PvNode || ss->ply <= 3) && TitanPolicy::counter && TitanPolicy::cache.fd>=0)
+        mp.policy=TitanPolicy::cache.lookup(ss,is_mainthread());
 
     value = bestValue;
 
@@ -1480,12 +1480,12 @@ moves_loop:  // When in check, search starts here
         u64 nodeCount = rootNode ? u64(nodes) : 0;
 
         // At most one strategic verification per PV node, one extra ply, near the root.
-        if (PvNode && X9::active && !planUsed && X8::counter && !ss->inCheck && !excludedMove
+        if (PvNode && TitanPlan::active && !planUsed && TitanPolicy::counter && !ss->inCheck && !excludedMove
             && ss->ply<=5 && depth>=5 && depth<=14 && !capture && !givesCheck
-            && move!=ttData.move && extension==0 && X9::worthwhile(pos,move)) {
+            && move!=ttData.move && extension==0 && TitanPlan::worthwhile(pos,move)) {
             planUsed=true;
             extension=1;
-            X9::extended.fetch_add(1,std::memory_order_relaxed);
+            TitanPlan::extended.fetch_add(1,std::memory_order_relaxed);
         }
         // Step 17. Make the move
         do_move(pos, move, givesCheck, capture, *ss);

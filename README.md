@@ -51,7 +51,7 @@ You can also select the resulting `titan` executable in a UCI chess GUI. For a C
 | File | What to look for |
 |---|---|
 | [Search](engine/src/search.cpp) | How search orders moves and tests alternatives |
-| [Policy cache](engine/src/x8.h) | When the engine requests and consumes GPU suggestions |
+| [Policy cache](engine/src/policy_cache.h) | When the engine requests and consumes GPU suggestions |
 | [GPU worker](gpu/worker.cc) | How Lc0 scores positions and returns candidate moves |
 | [Advisor](x13.py) | How a separate model handles disagreements on longer clocks |
 | [Verification](tools/verify.py) | Replay the records and recalculate the scores |

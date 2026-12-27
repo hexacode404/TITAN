@@ -4,14 +4,14 @@ from pathlib import Path
 base=Path(__file__).resolve().parent
 net=Path(os.getenv('TITAN_BT4',str(base/'BT4-1024x15x32h-swa-6147500-policytune-332.pb.gz')))
 env=dict(os.environ)
-env.pop('X8_FD',None)
+env.pop('TITAN_FD',None)
 env['OPENBLAS_NUM_THREADS']='1'
 env['OMP_NUM_THREADS']='1'
 gpu=None
 affinity=os.sched_getaffinity(0)
-dedicated=env.get('X8_ISOLATE')=='1'
+dedicated=env.get('TITAN_ISOLATE')=='1'
 if dedicated:
- if affinity!=set(range(8)):sys.exit('Need CPUs 0-7 in X8 isolation mode')
+ if affinity!=set(range(8)):sys.exit('Need CPUs 0-7 in TitanPolicy isolation mode')
  os.sched_setaffinity(0,{7})
 s,t=socket.socketpair(socket.AF_UNIX,socket.SOCK_SEQPACKET)
 s.setsockopt(socket.SOL_SOCKET,socket.SO_SNDBUF,32768)
@@ -22,11 +22,11 @@ try:
    t.close();s.settimeout(150)
    if s.recv(128)!=b'READY':raise RuntimeError('GPU did not initialize')
    s.setblocking(False)
-   env['X8_FD']=str(s.fileno())
+   env['TITAN_FD']=str(s.fileno())
   except Exception as err:
    print('CPU fallback:',err,file=sys.stderr)
- if 'X8_FD' not in env and env.get('X8_REQUIRE_GPU'):sys.exit('GPU required for benchmark')
- if 'X8_FD' not in env:print('TITAN X13 CPU mode',file=sys.stderr)
+ if 'TITAN_FD' not in env and env.get('TITAN_REQUIRE_GPU'):sys.exit('GPU required for benchmark')
+ if 'TITAN_FD' not in env:print('TITAN X13 CPU mode',file=sys.stderr)
  if dedicated:os.sched_setaffinity(0,set(range(6)))
  engine=subprocess.Popen([base/'titan'],pass_fds=(s.fileno(),),env=env)
  if dedicated:os.sched_setaffinity(0,{7})

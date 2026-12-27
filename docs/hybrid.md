@@ -11,7 +11,7 @@ CUDA_ARCH=89 ./gpu/build.sh
 export TITAN_BT4="$PWD/BT4-1024x15x32h-swa-6147500-policytune-332.pb.gz"
 curl -fL "https://storage.lczero.org/files/networks-contrib/$(basename "$TITAN_BT4")" -o "$TITAN_BT4"
 echo "e6ada9d6c4a769bfab3aa0848d82caeb809aa45f83e6c605fc58a31d21bdd618  $TITAN_BT4" | sha256sum -c -
-X8_REQUIRE_GPU=1 ./launch
+TITAN_REQUIRE_GPU=1 ./launch
 ```
 
 Send `uci`, `setoption name TITAN GPU Policy value true`, `isready`, `position startpos` and `go depth 14` on separate lines. Wait for `bestmove` before `quit`. The required-GPU flag stops the launcher if the worker cannot initialize. Without it the launcher allows CPU fallback. Record GPU activity separately during benchmarking. A successful startup alone cannot prove the engine used suggestions.

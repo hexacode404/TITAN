@@ -3,9 +3,9 @@
 #include "position.h"
 #include <cstdlib>
 #include <atomic>
-namespace X9 {
+namespace TitanPlan {
 using namespace Stockfish;
-inline const bool active = std::getenv("X9_DISABLE")==nullptr;
+inline const bool active = std::getenv("TITAN_PLAN_DISABLE")==nullptr;
 inline std::atomic<unsigned> tested{0},extended{0};
 inline std::string expected;
 inline Move follow=Move::none();

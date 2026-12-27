@@ -43,7 +43,7 @@
 #include "uci.h"
 #include "ucioption.h"
 
-#include "x8.h"
+#include "policy_cache.h"
 namespace Stockfish {
 
 namespace NN = Eval::NNUE;
@@ -196,7 +196,7 @@ void Engine::wait_for_search_finished() { threads.main_thread()->wait_for_search
 
 std::optional<PositionSetError> Engine::set_position(const std::string&              fen,
                                                      const std::vector<std::string>& moves) {
-    X8::position(fen, moves);
+    TitanPolicy::position(fen, moves);
     auto err = pos.set(fen, options["UCI_Chess960"]);
     if (err.has_value())
         return err;

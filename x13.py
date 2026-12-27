@@ -16,7 +16,7 @@ def board_of(pos):
 
 class Brain:
  def __init__(self):
-  os.environ.update(X8_ISOLATE='1',X8_REQUIRE_GPU='1')
+  os.environ.update(TITAN_ISOLATE='1',TITAN_REQUIRE_GPU='1')
   self.net=json.loads((base/'x13.json').read_text())
   self.no=0
   self.main=Engine(str(base/'launch'),6,252)

@@ -24,7 +24,7 @@
 #include "movegen.h"
 #include "types.h"
 
-#include "x8.h"
+#include "policy_cache.h"
 namespace Stockfish {
 
 class Position;
@@ -52,7 +52,7 @@ class MovePicker {
                const SharedHistories*,
                int);
     MovePicker(const Position&, Move, int, const CapturePieceToHistory*);
-    X8::Hint policy{};
+    TitanPolicy::Hint policy{};
     Move next_move();
     void skip_quiet_moves();
 

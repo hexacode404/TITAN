@@ -1,6 +1,6 @@
 #pragma once
 #include <cstdint>
-namespace X8 {
+namespace TitanPolicy {
 struct Request {
  uint64_t generation=0, id=0;
  uint16_t path[8]{};

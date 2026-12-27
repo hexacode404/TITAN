@@ -28,7 +28,7 @@ struct Row {
 #include <cstring>
 #include <cmath>
 #include <ctime>
-using namespace X8;
+using namespace TitanPolicy;
 std::string uci(unsigned move){
  int a=(move>>6)&63,b=move&63;
  if((move>>14)==3)b=(a&56)+(b>a?6:2);
