@@ -8,6 +8,8 @@
 
 We played 4,000 short games against Stockfish 19. **The CPU-only configuration scored higher in both groups.** Can you get useful GPU suggestions into the search early enough to change that?
 
+**[How X13 was built →](HISTORY.md)**  ·  144,000 positions screened  ·  4,928 held-out decisions  ·  4,000 tournament games
+
 [Build the engine](#play-on-linux) · [Read the experiment](benchmarks/README.md) · [Explore GPU mode](docs/hybrid.md) · [Contribute](CONTRIBUTING.md)
 
 ## The scorecard
