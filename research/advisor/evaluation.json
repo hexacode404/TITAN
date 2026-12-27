@@ -1,0 +1,139 @@
+{
+  "net_sha256": "0e0d49e3c33cda259d14c3754f72d0a83a810ea6ef86479d00e9727fc8bf590d",
+  "margin": 0,
+  "all": {
+    "n": 4928,
+    "switches": 4609,
+    "vs_cpu": {
+      "mean": 23.1916,
+      "better": 3447,
+      "worse": 1079,
+      "equal": 402,
+      "loss50": 76,
+      "gain50": 967
+    },
+    "vs_gpu": {
+      "mean": -0.0647,
+      "better": 151,
+      "worse": 158,
+      "equal": 4619,
+      "loss50": 17,
+      "gain50": 18
+    },
+    "vs_cheap": {
+      "mean": 3.6096,
+      "better": 1024,
+      "worse": 591,
+      "equal": 3313,
+      "loss50": 42,
+      "gain50": 170
+    },
+    "raw_vs_cpu": {
+      "mean": 64.0465,
+      "better": 3447,
+      "worse": 1079,
+      "equal": 402,
+      "loss50": 76,
+      "gain50": 967
+    },
+    "raw_vs_cheap": {
+      "mean": 3.8711,
+      "better": 1024,
+      "worse": 591,
+      "equal": 3313,
+      "loss50": 42,
+      "gain50": 170
+    },
+    "mse": 1060.336519461654
+  },
+  "opening": {
+    "n": 3830,
+    "switches": 3642,
+    "vs_cpu": {
+      "mean": 21.3825,
+      "better": 2745,
+      "worse": 836,
+      "equal": 249,
+      "loss50": 21,
+      "gain50": 635
+    },
+    "vs_gpu": {
+      "mean": -0.0749,
+      "better": 89,
+      "worse": 97,
+      "equal": 3644,
+      "loss50": 4,
+      "gain50": 4
+    },
+    "vs_cheap": {
+      "mean": 3.7248,
+      "better": 820,
+      "worse": 441,
+      "equal": 2569,
+      "loss50": 10,
+      "gain50": 111
+    },
+    "raw_vs_cpu": {
+      "mean": 23.9405,
+      "better": 2745,
+      "worse": 836,
+      "equal": 249,
+      "loss50": 21,
+      "gain50": 635
+    },
+    "raw_vs_cheap": {
+      "mean": 3.747,
+      "better": 820,
+      "worse": 441,
+      "equal": 2569,
+      "loss50": 10,
+      "gain50": 111
+    },
+    "mse": 731.2412321374185
+  },
+  "archive": {
+    "n": 1098,
+    "switches": 967,
+    "vs_cpu": {
+      "mean": 29.5018,
+      "better": 702,
+      "worse": 243,
+      "equal": 153,
+      "loss50": 55,
+      "gain50": 332
+    },
+    "vs_gpu": {
+      "mean": -0.0291,
+      "better": 62,
+      "worse": 61,
+      "equal": 975,
+      "loss50": 13,
+      "gain50": 14
+    },
+    "vs_cheap": {
+      "mean": 3.2077,
+      "better": 204,
+      "worse": 150,
+      "equal": 744,
+      "loss50": 32,
+      "gain50": 59
+    },
+    "raw_vs_cpu": {
+      "mean": 203.9426,
+      "better": 702,
+      "worse": 243,
+      "equal": 153,
+      "loss50": 55,
+      "gain50": 332
+    },
+    "raw_vs_cheap": {
+      "mean": 4.3042,
+      "better": 204,
+      "worse": 150,
+      "equal": 744,
+      "loss50": 32,
+      "gain50": 59
+    },
+    "mse": 2208.273632805753
+  }
+}
