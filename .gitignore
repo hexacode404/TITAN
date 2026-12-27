@@ -14,3 +14,6 @@ __pycache__/
 /gpu/lc0-src/
 /engine/src/stockfish
 /engine/src/temp_builds/
+
+/research/advisor/pairs.npz
+/research/advisor/x13.json

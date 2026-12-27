@@ -1,0 +1,2 @@
+GPU b'NVIDIA L40S'
+fit 46759 validate 4918 epoch 8 margin 0 RMSE 32.56686518545825
