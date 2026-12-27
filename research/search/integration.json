@@ -1,0 +1,51 @@
+{
+  "all": {
+    "n": 40,
+    "neural_pairs": 22,
+    "expanded": 20,
+    "paired_defense": 19,
+    "verified": 19,
+    "sent": 2,
+    "accepted": 2,
+    "reply_used": 2,
+    "changed": 3,
+    "higher": 2,
+    "lower": 0,
+    "equal": 38,
+    "mean_cp": 0.25
+  },
+  "rapid_boards": {
+    "n": 20,
+    "neural_pairs": 11,
+    "expanded": 11,
+    "paired_defense": 10,
+    "verified": 10,
+    "sent": 1,
+    "accepted": 1,
+    "reply_used": 1,
+    "changed": 2,
+    "higher": 1,
+    "lower": 0,
+    "equal": 19,
+    "mean_cp": 0.45
+  },
+  "accepted": {
+    "n": 2,
+    "neural_pairs": 2,
+    "expanded": 2,
+    "paired_defense": 2,
+    "verified": 2,
+    "sent": 2,
+    "accepted": 2,
+    "reply_used": 2,
+    "changed": 0,
+    "higher": 0,
+    "lower": 0,
+    "equal": 2,
+    "mean_cp": 0
+  },
+  "max_ms": {
+    "x13": 1702,
+    "control": 1702
+  }
+}
