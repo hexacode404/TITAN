@@ -1,0 +1,7 @@
+# Source and attribution
+
+TITAN contributors modified the Stockfish-derived code in December 2026. The archived base is Stockfish commit 84eda064146c63fa3b75464ad423d6bffce4d659. Changes include search extensions, move ordering, asynchronous policy support, UCI options, identification, draw preferences and advisor messages. Upstream copyright notices, AUTHORS, CITATION.cff and the embedded assembly helper’s UNLICENCE remain in the source tree. The public packaging adds portable paths, build scripts, tests and documentation. The engine and TITAN code are provided under GPLv3. Preserve any additional permissions in individual files.
+
+The build retrieves the original nn-f12a5c2e781c.nnue from the [Stockfish network collection](https://github.com/official-stockfish/networks). The GPU build links the worker with [Lc0 v0.32.1](https://github.com/LeelaChessZero/lc0/tree/fd71a2d921b689c5f479d3227c3806c8e272d9c5) and its dependencies. See the [Lc0 license](https://github.com/LeelaChessZero/lc0/blob/fd71a2d921b689c5f479d3227c3806c8e272d9c5/COPYING). Lc0 and BT4 weights are obtained separately. Respect their respective licenses when redistributing builds. This repository publishes source and the TITAN advisor parameters. It does not bundle upstream executables or third-party network files.
+
+Thanks to Stefan Pohl for the UHO openings and to the Stockfish, Lc0, Fastchess and python-chess communities.

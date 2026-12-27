@@ -1,0 +1,16 @@
+*.o
+*.nnue
+*.pb.gz
+*.log
+*.jsonl
+*.pyc
+__pycache__/
+.venv/
+.env*
+/titan
+/policy
+/lc0
+/gpu/policy
+/gpu/lc0-src/
+/engine/src/stockfish
+/engine/src/temp_builds/

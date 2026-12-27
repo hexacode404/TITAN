@@ -1,0 +1,23 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  records:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --user --break-system-packages chess==1.11.2
+      - run: python3 -m compileall -q *.py gpu tools launch
+      - run: python3 tools/verify.py
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./build.sh
+      - run: |
+          printf 'uci\nisready\ngo perft 4\nquit\n' | ./titan > smoke.txt
+          grep -F 'id name TITAN X13' smoke.txt
+          grep -Fx readyok smoke.txt
+          grep -F 'Nodes searched: 197281' smoke.txt
